@@ -12,6 +12,7 @@ import GamesScreen from "../screens/GamesScreen";
 import FlirtOrFactScreen from "../screens/FlirtOrFactScreen";
 import GrowthScreen from "../screens/GrowthScreen";
 import WelcomeScreen from "../screens/WelcomeScreen";
+import SoundTrackScreen from "../screens/SoundTrackScreen";
 
 const Tab = createBottomTabNavigator();
 
@@ -48,10 +49,12 @@ export default function TabNavigator() {
           position: "absolute",
           backgroundColor: "#13051E",
           marginHorizontal: 20,
-          marginBottom: Platform.OS === 'ios' ? 20 : 10,
+          marginBottom: Platform.OS === 'ios' ? 30 : 10,
           borderRadius: 20,
+          paddingTop:Platform.OS=="ios"?10:0,
           height: 60,
           borderTopWidth: 0,
+          
           ...Platform.select({
             ios: {
               shadowColor: '#000',
@@ -82,7 +85,7 @@ export default function TabNavigator() {
 
       <Tab.Screen
         name="Home"
-        component={WelcomeScreen}
+        component={SoundTrackScreen}
         options={{
           tabBarIcon: ({ color, size }) => (
             <Ionicons name="home-outline" size={24} color={color} />

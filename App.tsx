@@ -4,7 +4,12 @@ import AppNavigator from './navigation/AppNavigator';
 import * as SplashScreen from 'expo-splash-screen';
 import { useEffect, useState } from 'react';
 import { useFonts } from 'expo-font';
-
+import SoundTrackScreen from './screens/SoundTrackScreen';
+import ChatScreen from './screens/ChatScreen';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+import GrowthScreen from './screens/GrowthScreen';
+import GamesScreen from './screens/GamesScreen';
+import WelcomeScreen from './screens/WelcomeScreen';
 SplashScreen.preventAutoHideAsync(); // Keep splash screen visible while we load resources
 
 let customFonts={
@@ -22,7 +27,10 @@ export default function App() {
     }
   }, [fontsLoaded]);
   return (
-    <AppNavigator/>
+        <SafeAreaProvider>
+        <AppNavigator/>
+        </SafeAreaProvider>
+
   );
 }
 
