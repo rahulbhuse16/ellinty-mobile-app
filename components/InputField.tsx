@@ -1,7 +1,9 @@
 import { StyleSheet, TextInput } from 'react-native';
 import React from 'react';
 
-const InputField = ({ placeholder, customStyles = {}, ...props }) => {
+const InputField = ({ placeholder, customStyles = {
+  
+}, ...props }) => {
   return (
     <TextInput
       placeholder={placeholder}

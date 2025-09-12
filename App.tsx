@@ -1,12 +1,11 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View,StatusBar } from 'react-native';
 import AppNavigator from './navigation/AppNavigator';
 import * as SplashScreen from 'expo-splash-screen';
 import { useEffect, useState } from 'react';
 import { useFonts } from 'expo-font';
 import SoundTrackScreen from './screens/SoundTrackScreen';
 import ChatScreen from './screens/ChatScreen';
-import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import GrowthScreen from './screens/GrowthScreen';
 import GamesScreen from './screens/GamesScreen';
 import WelcomeScreen from './screens/WelcomeScreen';
@@ -27,9 +26,13 @@ export default function App() {
     }
   }, [fontsLoaded]);
   return (
-        <SafeAreaProvider>
+        <SafeAreaView style={styles.container}>
+            <StatusBar
+            barStyle={'dark-content'}
+            backgroundColor={'transparent'}
+          />
         <AppNavigator/>
-        </SafeAreaProvider>
+        </SafeAreaView>
 
   );
 }
@@ -37,8 +40,6 @@ export default function App() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
+  
   },
 });

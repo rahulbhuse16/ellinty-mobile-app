@@ -27,7 +27,6 @@ const SearchBar: React.FC<SearchBarProps> = ({ containerStyle, ...props }) => {
 
 const styles = StyleSheet.create({
   searchContainer: {
-    flex: 1,
     marginHorizontal: 12,
   },
   searchInput: {
